@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SruGeX — Smart Attendance Calculator</title>
+  <meta name="description" content="Calculate your attendance percentage instantly and predict how many classes you can bunk or need to attend to reach your target." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated background blobs -->
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <header class="header">
+    <div class="logo">
+      <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="2" width="28" height="28" rx="8" stroke="url(#grad)" stroke-width="2.5"/>
+        <path d="M10 17L14 21L22 11" stroke="url(#grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs><linearGradient id="grad" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
+      </svg>
+      <span>SruGeX</span>
+    </div>
+    <p class="tagline">Your smart attendance companion</p>
+  </header>
+
+  <main class="main-container">
+    <!-- Input Card -->
+    <section class="card input-card" id="input-card">
+      <h1 class="card-title">Attendance Calculator</h1>
+      <p class="card-subtitle">Enter your class details to get started</p>
+
+      <div class="input-group">
+        <label for="totalClasses">Total Classes Held</label>
+        <div class="input-wrapper">
+          <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V4a2 2 0 00-2-2H6zm0 2h8v12H6V4zm2 2v2h4V6H8zm0 4v2h4v-2H8z"/></svg>
+          <input type="number" id="totalClasses" min="0" placeholder="e.g. 120" />
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="attendedClasses">Classes Attended</label>
+        <div class="input-wrapper">
+          <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a8 8 0 100 16 8 8 0 000-16zm-1 11.414L5.586 10l1.414-1.414L9 10.586l4-4L14.414 8l-5.414 5.414z"/></svg>
+          <input type="number" id="attendedClasses" min="0" placeholder="e.g. 95" />
+        </div>
+      </div>
+
+      <button class="btn-primary" id="calculateBtn">
+        <span>Calculate</span>
+        <svg class="btn-arrow" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+      </button>
+    </section>
+
+    <!-- Results Section (hidden by default) -->
+    <section class="results-section" id="results-section">
+      <!-- Attendance Ring Card -->
+      <div class="card result-card ring-card" id="ring-card">
+        <h2 class="card-title">Your Attendance</h2>
+        <div class="ring-container">
+          <svg class="ring-svg" viewBox="0 0 160 160">
+            <circle class="ring-bg" cx="80" cy="80" r="70" />
+            <circle class="ring-progress" id="ring-progress" cx="80" cy="80" r="70" />
+          </svg>
+          <div class="ring-text">
+            <span class="ring-percent" id="ring-percent">0%</span>
+            <span class="ring-label">attendance</span>
+          </div>
+        </div>
+        <div class="stats-row">
+          <div class="stat">
+            <span class="stat-value" id="stat-attended">0</span>
+            <span class="stat-label">Attended</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-value" id="stat-missed">0</span>
+            <span class="stat-label">Missed</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-value" id="stat-total">0</span>
+            <span class="stat-label">Total</span>
+          </div>
+        </div>
+        <div class="status-badge" id="status-badge">—</div>
+      </div>
+
+      <!-- Bunk Predictor Card (Unique Feature) -->
+      <div class="card result-card predictor-card" id="predictor-card">
+        <div class="predictor-header">
+          <h2 class="card-title">🔮 Bunk Predictor</h2>
+          <span class="unique-badge">Unique Feature</span>
+        </div>
+        <p class="card-subtitle">See how many classes you can skip — or need to attend</p>
+
+        <div class="target-row">
+          <label for="targetPercent">Target %</label>
+          <div class="target-input-wrapper">
+            <input type="number" id="targetPercent" min="1" max="100" value="75" />
+            <span class="target-suffix">%</span>
+          </div>
+          <button class="btn-secondary" id="predictBtn">Predict</button>
+        </div>
+
+        <div class="prediction-result" id="prediction-result">
+          <!-- Filled by JS -->
+        </div>
+
+        <!-- Scenario Simulator -->
+        <div class="simulator" id="simulator">
+          <h3 class="simulator-title">📊 Scenario Simulator</h3>
+          <p class="simulator-desc">Drag the slider to simulate upcoming classes</p>
+          <div class="slider-row">
+            <label for="futureClasses">Future classes:</label>
+            <input type="range" id="futureClasses" min="1" max="50" value="10" />
+            <span class="slider-value" id="slider-value">10</span>
+          </div>
+          <div class="scenario-grid" id="scenario-grid">
+            <!-- Filled by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built with ♥ for students everywhere</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
